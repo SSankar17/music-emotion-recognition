@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Data files (DEAM dataset)
+data/raw/
+data/processed/
+
+# macOS
+.DS_Store
+
+# Secrets and environment files
+.env
+.env.*
+
+# Temporary files
+*.log
+Music Clips/
