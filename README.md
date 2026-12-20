@@ -14,13 +14,13 @@ The goal is to explore how deep learning can identify emotional patterns in musi
 This project uses the DEAM (MediaEval Database for Emotional Analysis of Music) dataset, which contains music recordings and corresponding human-annotated emotion ratings.
 
 Audio recordings were:
-- Converted to mono.
-- Resampled to 22,050 Hz.
-- Standardized to 45-second clips.
-- Converted into 128-band mel spectrograms.
-- Normalized before being used as CNN inputs.
+- Converted to mono
+- Resampled to 22,050 Hz
+- Standardized to 45-second clips
+- Converted into 128-band mel spectrograms
+- Normalized before being used as CNN inputs
 
-**Note:** The original DEAM dataset and processed spectrograms are not included in this repository.
+**Note:** The original DEAM dataset and processed spectrograms are not included in this repository due to size constraints. 
 
 ## Model Architecture
 
@@ -61,12 +61,12 @@ This project includes an interactive Streamlit application that allows users to 
 
 ### Features
 
-- Upload an audio file in MP3, WAV, OGG, or FLAC format.
-- Generate valence and arousal predictions using the trained CNN.
-- View the predicted emotional dimensions.
-- Visualize the uploaded audio as a mel spectrogram.
+- Upload an audio file in MP3, WAV, OGG, or FLAC format
+- Generate valence and arousal predictions using the trained CNN
+- View the predicted emotional dimensions
+- Visualize the uploaded audio as a mel spectrogram
 
-### How to Run the Application
+### How to Run the Streamlit App to Test the Model
 
 **1. Clone the repository**
 
@@ -109,6 +109,8 @@ http://localhost:8501
 
 **5. Upload an audio file**
 
+**I recommend downloading an mp3 from the internet to test this model.**
+
 - Click the file uploader.
 - Select an MP3, WAV, OGG, or FLAC audio file.
 - Wait for the model to process the audio.
@@ -142,6 +144,7 @@ music-emotion-recognition/
 ├── uv.lock
 └── README.md
 ```
+I have not included my `data` and `Music Clips` folders that contain raw + processed audio data and short recordings of popular songs from the internet that I used to test my model, respectively.
 
 ## Technologies Used
 
