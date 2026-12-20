@@ -155,5 +155,4 @@ music-emotion-recognition/
 - Streamlit
 
 ## Author
-
-Individual Deep Learning Course Final Project.
+Sanjana Sankar
