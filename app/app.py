@@ -9,11 +9,6 @@ import matplotlib.pyplot as plt
 import tempfile
 from pathlib import Path
 
-
-# --------------------------------------------------
-# 1. App configuration
-# --------------------------------------------------
-
 st.set_page_config(
     page_title="Music Emotion Predictor",
     page_icon="🎵",
@@ -33,11 +28,6 @@ st.markdown(
     - **Arousal:** How calm or energetic the music sounds.
     """
 )
-
-
-# --------------------------------------------------
-# 2. Model architecture
-# --------------------------------------------------
 
 class MusicEmotionCNN(nn.Module):
 
@@ -75,17 +65,12 @@ class MusicEmotionCNN(nn.Module):
         x = self.regressor(x)
         return x
 
-
-# --------------------------------------------------
-# 3. Load trained model
-# --------------------------------------------------
-
 device = torch.device("cpu")
 
 model_path = (
     Path(__file__).resolve().parent.parent
     / "models"
-    / "best_music_emotion_cnn.pth"
+    / "best_music_emotion_cnn.pth" # use the first attempt
 )
 
 @st.cache_resource
@@ -100,14 +85,8 @@ def load_model():
     model.eval()
 
     return model
-
-
+    
 model = load_model()
-
-
-# --------------------------------------------------
-# 4. Audio preprocessing
-# --------------------------------------------------
 
 def preprocess_audio(file_path):
 
@@ -172,9 +151,6 @@ def preprocess_audio(file_path):
     return spectrogram, mel_db
 
 
-# --------------------------------------------------
-# 5. Upload audio
-# --------------------------------------------------
 
 uploaded_file = st.file_uploader(
     "Upload an audio file",
@@ -182,9 +158,6 @@ uploaded_file = st.file_uploader(
 )
 
 
-# --------------------------------------------------
-# 6. Make predictions
-# --------------------------------------------------
 
 if uploaded_file is not None:
 
@@ -287,5 +260,5 @@ if uploaded_file is not None:
 
         st.caption(
             "Predictions are continuous estimates on the "
-            "DEAM 1–9 emotion scale, not probabilities."
+            "DEAM 1 – 9 emotion scale, not probabilities."
         )
